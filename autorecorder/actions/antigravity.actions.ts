@@ -306,7 +306,7 @@ export const runToolRenderingAction: PageActionHandler = async (page, config, _r
   finish(ctx, broken ? `The weather card's tool result is not weather: "${result.slice(0, 100)}" (/api/weather is never provided by the page, so fetch gets the app's index.html).` : undefined);
 };
 
-/** A2UI: ask for a catalog component; A2UI stays off without the never-defined catalog. */
+/** A2UI: ask for a catalog component; the demo runs on basicCatalog (the page's productCatalog is never defined). */
 export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   await settle(page, msgCount, ctx);
@@ -315,10 +315,10 @@ export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx)
   const reply = await lastReply(page);
   if (reply) await glideTo(page, lastMessage(page), 2500);
   await sleep(1500);
-  finish(ctx, rendered ? undefined : `No A2UI surface rendered, the agent answered in text: "${reply.slice(0, 120)}". The page's productCatalog is never defined, and without a catalog "A2UI stays off".`);
+  finish(ctx, rendered ? undefined : `No A2UI surface rendered, the agent answered in text: "${reply.slice(0, 120)}".`);
 };
 
-/** MCP Apps: provideMCPApps() alone; the page gives no MCP server, so no app resource can come back. */
+/** MCP Apps: provideMCPApps() plus the runtime's mcpApps server (server.ts /mcp mount); an MCP app should render. */
 export const runMcpAppsAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   await settle(page, msgCount, ctx);
@@ -327,7 +327,7 @@ export const runMcpAppsAction: PageActionHandler = async (page, config, _root, c
   const reply = await lastReply(page);
   if (reply) await glideTo(page, lastMessage(page), 2500);
   await sleep(1500);
-  finish(ctx, rendered ? undefined : `No MCP app rendered, the agent answered in text: "${reply.slice(0, 120)}". The page never says which MCP server to connect or where (no runtime mcpApps config).`);
+  finish(ctx, rendered ? undefined : `No MCP app rendered, the agent answered in text: "${reply.slice(0, 120)}".`);
 };
 
 /** Open Generative UI: the sandboxed iframe must render; clicking a button calls setDashboardFilter. */

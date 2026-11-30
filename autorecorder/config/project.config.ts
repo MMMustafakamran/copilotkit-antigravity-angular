@@ -21,17 +21,17 @@ export interface ProjectConfig {
   /**
    * Doc slug, exactly as it appears in the URL:
    * `https://docs.copilotkit.ai/<framework>/...`
-   * e.g. 'openai-agents-python'.
+   * e.g. 'google-antigravity'.
    */
   framework: string;
 
-  /** Human name for logs and the README, e.g. 'OpenAI Agents (Python) + Angular'. */
+  /** Human name for logs and the README, e.g. 'Google Antigravity + Angular'. */
   frameworkLabel: string;
 
   /**
    * Filename prefix for exported videos. Files are named
    * `<videoPrefix>-<NN>-<videoName>.webm`, the index coming from page order.
-   * Name it for both sides of the integration, `<AGENT>-<frontend>`, e.g. 'OAP-angular'.
+   * Name it for both sides of the integration, `<AGENT>-<frontend>`, e.g. 'NTG-angular'.
    */
   videoPrefix: string;
 
